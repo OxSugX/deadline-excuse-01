@@ -14,6 +14,11 @@ EXCUSE = (
 
 
 def main() -> None:
+    # Bounty gate: entry must be a single line, 1-120 chars, non-blank.
+    assert "\n" not in EXCUSE and 1 <= len(EXCUSE) <= 120 and EXCUSE.strip(), (
+        "excuse must be one line, 1-120 chars"
+    )
+    EXCUSE.encode("utf-8")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(EXCUSE)
